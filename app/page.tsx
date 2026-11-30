@@ -1,12 +1,14 @@
-import Navbar from "../components/Navbar";
-import Hero from "../components/home/Hero";
-import OEMAlliances from "../components/home/OEMAlliances";
-import Categories from "../components/home/Categories";
-import BestSellers from "../components/home/BestSellers";
-import EnterpriseBanner from "../components/home/EnterpriseBanner";
-import Footer from "../components/Footer";
+import Banner from "~/components/Banner";
+import Navbar from "~/components/Navbar";
+import Hero from "~/components/home/Hero";
+import LatestProducts from "~/components/home/LatestProducts";
+import BestSelling from "~/components/home/BestSelling";
+import OurSpec from "~/components/home/OurSpec";
+import Newsletter from "~/components/home/Newsletter";
+import Footer from "~/components/Footer";
+import { ProductSchema } from "@/api/models/ProductSchema";
 
-async function getProducts() {
+async function getProducts(): Promise<ProductSchema[]> {
   try {
     const res = await fetch(
       `${process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000"}/api/products/`,
@@ -32,16 +34,15 @@ export default async function Home() {
 
   return (
     <>
+      <Banner />
       <Navbar />
-
-      <main className="w-full pt-28 sm:pt-36 bg-background">
+      <main id="store" className="bg-white">
         <Hero />
-        <OEMAlliances />
-        <Categories />
-        <BestSellers products={products} />
-        <EnterpriseBanner />
+        <LatestProducts products={products} />
+        <BestSelling products={products} />
+        <OurSpec />
+        <Newsletter />
       </main>
-
       <Footer />
     </>
   );

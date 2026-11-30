@@ -3,6 +3,19 @@
 import React, { useState, useMemo, useRef } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import {
+  Building2,
+  CheckCircle2,
+  Cpu,
+  FileText,
+  Handshake,
+  Receipt,
+  Search,
+  SearchX,
+  Send,
+  ShieldCheck,
+  X,
+} from "lucide-react";
 import { allPartners, BrandItem } from "@/lib/partners-data";
 import { useRequestQuote } from "~/context/RequestQuoteContext";
 import { ProductSchema } from "@/api/models/ProductSchema";
@@ -90,23 +103,21 @@ export default function PartnersContent() {
   };
 
   return (
-    <main className="w-full pt-28 sm:pt-36 pb-20 bg-background min-h-screen">
+    <main id="store" className="w-full pt-10 pb-20 bg-white min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Hero Section */}
-        <section className="relative rounded-3xl bg-surface-container-lowest/90 backdrop-blur-xl border border-outline-variant/30 p-8 sm:p-12 lg:p-16 overflow-hidden shadow-[0_4px_32px_rgba(11,28,48,0.04)]">
-          <div className="absolute -top-32 right-1/4 w-96 h-64 bg-gradient-to-b from-primary/15 via-primary/5 to-transparent blur-3xl pointer-events-none -z-10" />
-
+        <section className="relative rounded-3xl bg-slate-50 border border-slate-200 p-8 sm:p-12 lg:p-16 overflow-hidden shadow-sm">
           <div className="max-w-3xl space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-mono font-bold uppercase tracking-wider">
-              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-mono font-bold uppercase tracking-wider">
+              <ShieldCheck size={15} aria-hidden="true" />
               <span>Official Direct OEM Alliances</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-on-surface tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-5xl font-semibold text-slate-800 tracking-tight leading-tight">
               Authorized Brand Partners &amp; OEM Directory
             </h1>
 
-            <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed font-normal">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
               Direct commercial agreements with global enterprise software publishers and automotive telematics hardware manufacturers. Certified volume licensing, authorized national warranty coverage, and dedicated B2B account SLAs.
             </p>
 
@@ -114,50 +125,50 @@ export default function PartnersContent() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href="#directory"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-on-primary font-bold text-xs sm:text-sm shadow-sm hover:bg-primary/90 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 text-white font-semibold text-xs sm:text-sm shadow-sm hover:bg-slate-900 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2"
               >
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">manage_search</span>
+                <Search size={17} aria-hidden="true" />
                 <span>Browse Directory ({allPartners.length} Brands)</span>
               </a>
               <a
                 href="#become-a-partner"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-outline-variant/40 hover:border-primary/50 text-on-surface hover:text-primary font-semibold text-xs sm:text-sm transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 hover:border-green-600 text-slate-700 hover:text-green-700 bg-white font-semibold text-xs sm:text-sm transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2"
               >
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">handshake</span>
+                <Handshake size={17} aria-hidden="true" />
                 <span>Apply to Become a Partner</span>
               </a>
             </div>
           </div>
 
           {/* Quick Stats Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-10 mt-10 border-t border-outline-variant/20">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-10 mt-10 border-t border-slate-200">
             <div className="space-y-1">
-              <div className="text-2xl sm:text-3xl font-extrabold text-primary font-mono">16+</div>
-              <div className="text-xs text-on-surface-variant font-medium">Direct Global OEM Partners</div>
+              <div className="text-2xl sm:text-3xl font-bold text-green-600 font-mono">16+</div>
+              <div className="text-xs text-slate-600 font-medium">Direct Global OEM Partners</div>
             </div>
             <div className="space-y-1">
-              <div className="text-2xl sm:text-3xl font-extrabold text-on-surface font-mono">100%</div>
-              <div className="text-xs text-on-surface-variant font-medium">Genuine Publisher Licenses</div>
+              <div className="text-2xl sm:text-3xl font-bold text-slate-800 font-mono">100%</div>
+              <div className="text-xs text-slate-600 font-medium">Genuine Publisher Licenses</div>
             </div>
             <div className="space-y-1">
-              <div className="text-2xl sm:text-3xl font-extrabold text-tertiary font-mono">18% ITC</div>
-              <div className="text-xs text-on-surface-variant font-medium">Mandatory GST B2B Invoicing</div>
+              <div className="text-2xl sm:text-3xl font-bold text-orange-600 font-mono">18% ITC</div>
+              <div className="text-xs text-slate-600 font-medium">Mandatory GST B2B Invoicing</div>
             </div>
             <div className="space-y-1">
-              <div className="text-2xl sm:text-3xl font-extrabold text-on-surface font-mono">24/7</div>
-              <div className="text-xs text-on-surface-variant font-medium">Corporate SLA &amp; Warranty Hub</div>
+              <div className="text-2xl sm:text-3xl font-bold text-slate-800 font-mono">24/7</div>
+              <div className="text-xs text-slate-600 font-medium">Corporate SLA &amp; Warranty Hub</div>
             </div>
           </div>
         </section>
 
         {/* Directory Section */}
-        <section id="directory" className="space-y-6 scroll-mt-32">
+        <section id="directory" className="space-y-6 scroll-mt-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-on-surface">
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-800">
                 All Authorized Brand Partners
               </h2>
-              <p className="text-xs sm:text-sm text-on-surface-variant mt-1">
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
                 Explore authorized publishers, cloud CSPs, and telematics hardware importers.
               </p>
             </div>
@@ -168,16 +179,16 @@ export default function PartnersContent() {
               <div
                 role="group"
                 aria-label="Filter partners by category"
-                className="flex items-center gap-1 p-1 bg-surface-container-low/80 border border-outline-variant/30 rounded-2xl"
+                className="flex items-center gap-1 p-1 bg-slate-100 border border-slate-200 rounded-2xl"
               >
                 <button
                   type="button"
                   aria-pressed={activeCategory === "all"}
                   onClick={() => setActiveCategory("all")}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 ${
                     activeCategory === "all"
-                      ? "bg-primary text-on-primary shadow-sm"
-                      : "text-on-surface-variant hover:text-on-surface hover:bg-surface-container"
+                      ? "bg-slate-800 text-white shadow-sm"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-white"
                   }`}
                 >
                   All ({allPartners.length})
@@ -186,10 +197,10 @@ export default function PartnersContent() {
                   type="button"
                   aria-pressed={activeCategory === "Software"}
                   onClick={() => setActiveCategory("Software")}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 ${
                     activeCategory === "Software"
-                      ? "bg-primary text-on-primary shadow-sm"
-                      : "text-on-surface-variant hover:text-on-surface hover:bg-surface-container"
+                      ? "bg-slate-800 text-white shadow-sm"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-white"
                   }`}
                 >
                   Software ({softwareCount})
@@ -198,10 +209,10 @@ export default function PartnersContent() {
                   type="button"
                   aria-pressed={activeCategory === "Hardware"}
                   onClick={() => setActiveCategory("Hardware")}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 ${
                     activeCategory === "Hardware"
-                      ? "bg-primary text-on-primary shadow-sm"
-                      : "text-on-surface-variant hover:text-on-surface hover:bg-surface-container"
+                      ? "bg-slate-800 text-white shadow-sm"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-white"
                   }`}
                 >
                   Telematics ({hardwareCount})
@@ -213,28 +224,27 @@ export default function PartnersContent() {
                 <label htmlFor="partner-search-input" className="sr-only">
                   Search brand partner or product
                 </label>
-                <span
-                  className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant text-[18px] pointer-events-none"
+                <Search
+                  size={16}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
                   aria-hidden="true"
-                >
-                  search
-                </span>
+                />
                 <input
                   id="partner-search-input"
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search brand, product, or cert..."
-                  className="w-full pl-9 pr-10 py-2.5 text-xs bg-surface-container-lowest border border-outline-variant/30 rounded-xl text-on-surface placeholder:text-outline-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                  className="w-full pl-9 pr-10 py-2.5 text-xs bg-white border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-green-600 focus:ring-2 focus:ring-green-500/20 transition-all"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
                     aria-label="Clear search input"
-                    className="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-on-surface rounded-lg transition-colors cursor-pointer"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-slate-500 hover:text-slate-800 rounded-lg transition-colors cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+                    <X size={16} aria-hidden="true" />
                   </button>
                 )}
               </div>
@@ -258,12 +268,10 @@ export default function PartnersContent() {
               ))}
             </div>
           ) : (
-            <div className="py-20 px-6 text-center bg-surface-container-lowest border border-outline-variant/30 rounded-3xl">
-              <span className="material-symbols-outlined text-outline-variant text-[44px] mb-2 inline-block" aria-hidden="true">
-                search_off
-              </span>
-              <p className="text-base font-bold text-on-surface">No partners found matching &ldquo;{searchQuery}&rdquo;</p>
-              <p className="text-xs text-on-surface-variant mt-1 max-w-sm mx-auto">
+            <div className="py-20 px-6 text-center bg-white border border-slate-200 rounded-3xl">
+              <SearchX size={40} className="text-slate-400 mb-3 mx-auto" aria-hidden="true" />
+              <p className="text-base font-bold text-slate-800">No partners found matching &ldquo;{searchQuery}&rdquo;</p>
+              <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
                 Try clearing your search query or switching between the Software and Telematics categories.
               </p>
               <button
@@ -272,7 +280,7 @@ export default function PartnersContent() {
                   setSearchQuery("");
                   setActiveCategory("all");
                 }}
-                className="mt-4 px-4 py-2.5 text-xs font-semibold text-primary bg-primary/10 rounded-xl hover:bg-primary/20 transition-colors cursor-pointer min-h-[44px]"
+                className="mt-4 px-4 py-2.5 text-xs font-semibold text-white bg-slate-800 rounded-xl hover:bg-slate-900 transition-colors cursor-pointer min-h-[44px]"
               >
                 Reset Search
               </button>
@@ -283,56 +291,56 @@ export default function PartnersContent() {
         {/* Become a Partner Section */}
         <section
           id="become-a-partner"
-          className="scroll-mt-32 rounded-3xl bg-surface-container-lowest border border-outline-variant/30 p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-[0_4px_32px_rgba(11,28,48,0.03)]"
+          className="scroll-mt-12 rounded-3xl bg-white border border-slate-200 p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-sm"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Left Column: Why Partner */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container/30 text-secondary text-xs font-mono font-bold uppercase tracking-wider">
-                <span className="material-symbols-outlined text-[15px]" aria-hidden="true">handshake</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-mono font-bold uppercase tracking-wider">
+                <Handshake size={15} aria-hidden="true" />
                 <span>OEM Channel Expansion</span>
               </div>
 
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-on-surface tracking-tight">
+              <h2 className="text-2xl sm:text-4xl font-semibold text-slate-800 tracking-tight">
                 Partner with Global-Tech
               </h2>
 
-              <p className="text-sm text-on-surface-variant leading-relaxed">
+              <p className="text-sm text-slate-600 leading-relaxed">
                 Are you an enterprise software ISV or commercial telematics manufacturer looking to expand your certified distribution in India? Global-Tech provides an established B2B commerce network with direct enterprise relationships.
               </p>
 
               <div className="space-y-4 pt-2">
                 <div className="flex items-start gap-3.5">
-                  <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
-                    <span className="material-symbols-outlined text-[18px]">domain_verification</span>
+                  <div className="w-8 h-8 rounded-lg bg-green-100 text-green-700 flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                    <Building2 size={18} />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-on-surface">500+ Enterprise &amp; Fleet Clients</h3>
-                    <p className="text-xs text-on-surface-variant mt-0.5">
+                    <h3 className="text-sm font-bold text-slate-800">500+ Enterprise &amp; Fleet Clients</h3>
+                    <p className="text-xs text-slate-600 mt-0.5">
                       Direct procurement relationships with top IT companies, fleet operators, and logistics networks across India.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="w-8 h-8 rounded-lg bg-tertiary/10 text-tertiary flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
-                    <span className="material-symbols-outlined text-[18px]">receipt_long</span>
+                  <div className="w-8 h-8 rounded-lg bg-orange-100 text-orange-700 flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                    <Receipt size={18} />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-on-surface">100% Tax &amp; GST Compliance</h3>
-                    <p className="text-xs text-on-surface-variant mt-0.5">
+                    <h3 className="text-sm font-bold text-slate-800">100% Tax &amp; GST Compliance</h3>
+                    <p className="text-xs text-slate-600 mt-0.5">
                       Automated B2B GST e-invoicing, e-way bill generation, and full Input Tax Credit compliance.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
-                    <span className="material-symbols-outlined text-[18px]">shield_check</span>
+                  <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                    <ShieldCheck size={18} />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-on-surface">Authorized Warranty &amp; RMA Hub</h3>
-                    <p className="text-xs text-on-surface-variant mt-0.5">
+                    <h3 className="text-sm font-bold text-slate-800">Authorized Warranty &amp; RMA Hub</h3>
+                    <p className="text-xs text-slate-600 mt-0.5">
                       Local Indian diagnostic, RMA replacement, and customer service depot support.
                     </p>
                   </div>
@@ -341,7 +349,7 @@ export default function PartnersContent() {
             </div>
 
             {/* Right Column: Partnership Request Form */}
-            <div className="lg:col-span-7 bg-surface-container-low/60 border border-outline-variant/30 rounded-2xl p-6 sm:p-8">
+            <div className="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8">
               {formSubmitted ? (
                 <div
                   ref={successStatusRef}
@@ -350,17 +358,17 @@ export default function PartnersContent() {
                   aria-live="polite"
                   className="py-12 text-center space-y-4 outline-none"
                 >
-                  <div className="w-14 h-14 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center mx-auto" aria-hidden="true">
-                    <span className="material-symbols-outlined text-[32px]">check_circle</span>
+                  <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto" aria-hidden="true">
+                    <CheckCircle2 size={32} />
                   </div>
-                  <h3 className="text-xl font-bold text-on-surface">Partnership Inquiry Received</h3>
-                  <p className="text-sm text-on-surface-variant max-w-md mx-auto leading-relaxed">
+                  <h3 className="text-xl font-bold text-slate-800">Partnership Inquiry Received</h3>
+                  <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
                     Thank you for your interest in partnering with Global-Tech. Our OEM Alliances director will review your submission and contact you within 1 business day.
                   </p>
                   <button
                     type="button"
                     onClick={() => setFormSubmitted(false)}
-                    className="mt-4 px-5 py-2.5 text-xs font-semibold text-primary bg-primary/10 rounded-xl hover:bg-primary/20 transition-colors cursor-pointer min-h-[44px]"
+                    className="mt-4 px-5 py-2.5 text-xs font-semibold text-white bg-slate-800 rounded-xl hover:bg-slate-900 transition-colors cursor-pointer min-h-[44px]"
                   >
                     Submit Another Inquiry
                   </button>
@@ -368,16 +376,16 @@ export default function PartnersContent() {
               ) : (
                 <form onSubmit={handleFormSubmit} className="space-y-4">
                   <div className="space-y-1">
-                    <h3 className="text-lg font-bold text-on-surface">Request Partnership Details</h3>
-                    <p className="text-xs text-on-surface-variant">
+                    <h3 className="text-lg font-bold text-slate-800">Request Partnership Details</h3>
+                    <p className="text-xs text-slate-600">
                       Fill out the information below to connect with our vendor alliance team.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="partner-company-name" className="block text-xs font-semibold text-on-surface mb-1">
-                        Company / Brand Name <span className="text-error" aria-hidden="true">*</span>
+                      <label htmlFor="partner-company-name" className="block text-xs font-semibold text-slate-700 mb-1">
+                        Company / Brand Name <span className="text-red-600" aria-hidden="true">*</span>
                       </label>
                       <input
                         id="partner-company-name"
@@ -388,13 +396,13 @@ export default function PartnersContent() {
                         value={formData.companyName}
                         onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
                         placeholder="e.g. Acme Tech Solutions"
-                        className="w-full px-3 py-2.5 text-xs bg-surface-container-lowest border border-outline-variant/30 rounded-xl text-on-surface placeholder:text-outline-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                        className="w-full px-3 py-2.5 text-xs bg-white border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-green-600 focus:ring-2 focus:ring-green-500/20 transition-all"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="partner-contact-name" className="block text-xs font-semibold text-on-surface mb-1">
-                        Contact Person <span className="text-error" aria-hidden="true">*</span>
+                      <label htmlFor="partner-contact-name" className="block text-xs font-semibold text-slate-700 mb-1">
+                        Contact Person <span className="text-red-600" aria-hidden="true">*</span>
                       </label>
                       <input
                         id="partner-contact-name"
@@ -405,15 +413,15 @@ export default function PartnersContent() {
                         value={formData.contactName}
                         onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
                         placeholder="e.g. Rahul Sharma"
-                        className="w-full px-3 py-2.5 text-xs bg-surface-container-lowest border border-outline-variant/30 rounded-xl text-on-surface placeholder:text-outline-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                        className="w-full px-3 py-2.5 text-xs bg-white border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-green-600 focus:ring-2 focus:ring-green-500/20 transition-all"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="partner-email" className="block text-xs font-semibold text-on-surface mb-1">
-                        Corporate Email <span className="text-error" aria-hidden="true">*</span>
+                      <label htmlFor="partner-email" className="block text-xs font-semibold text-slate-700 mb-1">
+                        Corporate Email <span className="text-red-600" aria-hidden="true">*</span>
                       </label>
                       <input
                         id="partner-email"
@@ -424,13 +432,13 @@ export default function PartnersContent() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="name@company.com"
-                        className="w-full px-3 py-2.5 text-xs bg-surface-container-lowest border border-outline-variant/30 rounded-xl text-on-surface placeholder:text-outline-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                        className="w-full px-3 py-2.5 text-xs bg-white border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-green-600 focus:ring-2 focus:ring-green-500/20 transition-all"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="partner-phone" className="block text-xs font-semibold text-on-surface mb-1">
-                        Phone / WhatsApp <span className="text-error" aria-hidden="true">*</span>
+                      <label htmlFor="partner-phone" className="block text-xs font-semibold text-slate-700 mb-1">
+                        Phone / WhatsApp <span className="text-red-600" aria-hidden="true">*</span>
                       </label>
                       <input
                         id="partner-phone"
@@ -441,14 +449,14 @@ export default function PartnersContent() {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+91 98765 43210"
-                        className="w-full px-3 py-2.5 text-xs bg-surface-container-lowest border border-outline-variant/30 rounded-xl text-on-surface placeholder:text-outline-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                        className="w-full px-3 py-2.5 text-xs bg-white border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-green-600 focus:ring-2 focus:ring-green-500/20 transition-all"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="partner-category-select" className="block text-xs font-semibold text-on-surface mb-1">
+                      <label htmlFor="partner-category-select" className="block text-xs font-semibold text-slate-700 mb-1">
                         Partnership Category
                       </label>
                       <select
@@ -456,7 +464,7 @@ export default function PartnersContent() {
                         name="partnerType"
                         value={formData.partnerType}
                         onChange={(e) => setFormData({ ...formData, partnerType: e.target.value })}
-                        className="w-full px-3 py-2.5 text-xs bg-surface-container-lowest border border-outline-variant/30 rounded-xl text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                        className="w-full px-3 py-2.5 text-xs bg-white border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:border-green-600 focus:ring-2 focus:ring-green-500/20 transition-all"
                       >
                         <option value="software_publisher">Software Publisher / ISV</option>
                         <option value="oem_manufacturer">Telematics &amp; Hardware OEM</option>
@@ -466,7 +474,7 @@ export default function PartnersContent() {
                     </div>
 
                     <div>
-                      <label htmlFor="partner-estimated-volume" className="block text-xs font-semibold text-on-surface mb-1">
+                      <label htmlFor="partner-estimated-volume" className="block text-xs font-semibold text-slate-700 mb-1">
                         Estimated Annual Volume
                       </label>
                       <input
@@ -476,14 +484,14 @@ export default function PartnersContent() {
                         value={formData.estimatedVolume}
                         onChange={(e) => setFormData({ ...formData, estimatedVolume: e.target.value })}
                         placeholder="e.g. 500+ licenses or 100+ units"
-                        className="w-full px-3 py-2.5 text-xs bg-surface-container-lowest border border-outline-variant/30 rounded-xl text-on-surface placeholder:text-outline-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                        className="w-full px-3 py-2.5 text-xs bg-white border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-green-600 focus:ring-2 focus:ring-green-500/20 transition-all"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="partner-description" className="block text-xs font-semibold text-on-surface mb-1">
-                      Portfolio Details / Distribution Proposal <span className="text-error" aria-hidden="true">*</span>
+                    <label htmlFor="partner-description" className="block text-xs font-semibold text-slate-700 mb-1">
+                      Portfolio Details / Distribution Proposal <span className="text-red-600" aria-hidden="true">*</span>
                     </label>
                     <textarea
                       id="partner-description"
@@ -494,23 +502,23 @@ export default function PartnersContent() {
                       value={formData.portfolioDescription}
                       onChange={(e) => setFormData({ ...formData, portfolioDescription: e.target.value })}
                       placeholder="Describe your product lineup, current certifications (e.g. AIS-140, CE, FCC), and target distribution scope..."
-                      className="w-full px-3 py-2.5 text-xs bg-surface-container-lowest border border-outline-variant/30 rounded-xl text-on-surface placeholder:text-outline-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                      className="w-full px-3 py-2.5 text-xs bg-white border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-green-600 focus:ring-2 focus:ring-green-500/20 transition-all"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3 px-4 rounded-xl bg-primary text-on-primary font-bold text-xs sm:text-sm hover:bg-primary/90 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 shadow-sm min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                    className="w-full py-3 px-4 rounded-xl bg-slate-800 text-white font-bold text-xs sm:text-sm hover:bg-slate-900 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 shadow-sm min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2"
                   >
                     {isSubmitting ? (
                       <>
-                        <span className="w-4 h-4 border-2 border-on-primary border-t-transparent rounded-full animate-spin" aria-hidden="true" />
+                        <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" aria-hidden="true" />
                         <span>Submitting Application...</span>
                       </>
                     ) : (
                       <>
-                        <span className="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                        <Send size={16} aria-hidden="true" />
                         <span>Submit Partnership Application</span>
                       </>
                     )}
@@ -536,18 +544,18 @@ function PartnerDirectoryCard({
   const browsePath = `${brand.productPath}?brand=${encodeURIComponent(brand.id)}`;
 
   return (
-    <div className="bg-surface-container-lowest border border-outline-variant/30 hover:border-primary/40 rounded-2xl p-6 flex flex-col justify-between transition-all duration-200 hover:shadow-md">
+    <div className="bg-white border border-slate-200 hover:border-green-300 rounded-2xl p-6 flex flex-col justify-between transition-all duration-200 hover:shadow-md">
       <div className="space-y-4">
         {/* Header: Icon & Category */}
         <div className="flex items-start justify-between">
           <div
-            className={`w-12 h-12 rounded-xl bg-surface-container-low border border-outline-variant/30 flex items-center justify-center ${
-              isHardware ? "text-tertiary" : "text-primary"
+            className={`w-12 h-12 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center ${
+              isHardware ? "text-orange-600" : "text-green-600"
             }`}
             aria-hidden="true"
           >
             {brand.iconType === "symbol" ? (
-              <span className="material-symbols-outlined text-[24px]">{brand.iconSymbol}</span>
+              isHardware ? <Cpu size={22} /> : <ShieldCheck size={22} />
             ) : (
               brand.iconSvg
             )}
@@ -555,8 +563,8 @@ function PartnerDirectoryCard({
           <span
             className={`text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full font-bold ${
               isHardware
-                ? "bg-tertiary-fixed/40 text-tertiary"
-                : "bg-primary/10 text-primary"
+                ? "bg-orange-100 text-orange-700"
+                : "bg-green-100 text-green-700"
             }`}
           >
             {brand.category}
@@ -565,29 +573,29 @@ function PartnerDirectoryCard({
 
         {/* Title & Tier */}
         <div>
-          <h3 className="text-lg font-bold text-on-surface">{brand.name}</h3>
-          <div className="flex items-center gap-2 text-xs font-semibold text-on-surface-variant mt-1">
+          <h3 className="text-lg font-bold text-slate-800">{brand.name}</h3>
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-600 mt-1">
             <span className={`w-2 h-2 rounded-full shrink-0 ${brand.tierDotColor}`} aria-hidden="true" />
             <span>{brand.tier}</span>
           </div>
         </div>
 
         {/* Long Description */}
-        <p className="text-xs text-on-surface-variant leading-relaxed">
+        <p className="text-xs text-slate-600 leading-relaxed">
           {brand.longDesc || brand.desc}
         </p>
 
         {/* Solutions List */}
         {brand.popularSolutions && brand.popularSolutions.length > 0 && (
-          <div className="space-y-2 pt-2 border-t border-outline-variant/20">
-            <span className="text-xs font-mono uppercase tracking-wider text-on-surface-variant font-semibold">
+          <div className="space-y-2 pt-2 border-t border-slate-100">
+            <span className="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold">
               Authorized Lineup:
             </span>
             <div className="flex flex-wrap gap-1.5">
               {brand.popularSolutions.map((solution) => (
                 <span
                   key={solution}
-                  className="text-xs font-medium px-2.5 py-1 rounded-md bg-surface-container text-on-surface"
+                  className="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700"
                 >
                   {solution}
                 </span>
@@ -598,21 +606,21 @@ function PartnerDirectoryCard({
       </div>
 
       {/* Action Buttons: Min 44px hit bounds, accessible labels */}
-      <div className="pt-5 mt-5 border-t border-outline-variant/20 flex items-center gap-2">
+      <div className="pt-5 mt-5 border-t border-slate-100 flex items-center gap-2">
         <Link
           href={browsePath}
-          className="flex-1 text-center py-2.5 px-3 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/30 text-xs font-semibold text-on-surface hover:text-primary transition-colors cursor-pointer min-h-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="flex-1 text-center py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold text-slate-800 transition-colors cursor-pointer min-h-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600"
         >
           Browse Products
         </Link>
         <button
           type="button"
           onClick={onOpenQuote}
-          className="py-2.5 px-3.5 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="py-2.5 px-3.5 rounded-xl bg-green-100 hover:bg-green-200 text-green-700 text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600"
           title={`Request Enterprise Quote for ${brand.name}`}
           aria-label={`Request Enterprise Quote for ${brand.name}`}
         >
-          <span className="material-symbols-outlined text-[16px]" aria-hidden="true">request_quote</span>
+          <FileText size={15} aria-hidden="true" />
           <span>Quote</span>
         </button>
       </div>

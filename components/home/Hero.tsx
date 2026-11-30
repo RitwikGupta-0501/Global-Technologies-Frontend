@@ -1,97 +1,101 @@
 "use client";
 
-import React from "react";
+import { ArrowRightIcon, ChevronRightIcon } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { useRequestQuote } from "~/context/RequestQuoteContext";
+import React from "react";
+import CategoriesMarquee from "./CategoriesMarquee";
 
-export default function Hero() {
-  const { openQuoteModal } = useRequestQuote();
-
+const Hero = () => {
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 w-full">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-surface-container-lowest to-surface-container-low/70 border border-outline-variant/30 p-8 sm:p-12 lg:p-16 text-center shadow-sm">
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[700px] h-[280px] bg-primary/10 blur-3xl rounded-full pointer-events-none -z-10" />
-
-        {/* Overline Tag */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface text-xs font-semibold mb-6 shadow-sm border border-outline-variant/20">
-          <span className="tracking-wide">DIRECT AUTHORIZED INDIAN DISTRIBUTOR</span>
-          <span className="text-outline-variant">•</span>
-          <span className="text-on-surface-variant font-medium">ITC-Compliant GST</span>
+    <div className="mx-6">
+      <div className="flex max-xl:flex-col gap-8 max-w-7xl mx-auto my-10">
+        <div className="relative flex-1 flex flex-col bg-green-200 rounded-3xl xl:min-h-100 group overflow-hidden">
+          <div className="p-5 sm:p-16 relative z-10">
+            <Link
+              href="/shop"
+              className="inline-flex items-center gap-3 bg-green-300 text-green-700 pr-4 p-1 rounded-full text-xs sm:text-sm"
+            >
+              <span className="bg-green-600 px-3 py-1 max-sm:ml-1 rounded-full text-white text-xs font-medium">
+                B2B
+              </span>
+              100% GST-Compliant Enterprise Procurement
+              <ChevronRightIcon
+                className="group-hover:ml-1 transition-all"
+                size={16}
+              />
+            </Link>
+            <h1 className="text-3xl sm:text-5xl leading-[1.2] my-3 font-medium bg-gradient-to-r from-slate-700 to-green-700 bg-clip-text text-transparent max-w-xs sm:max-w-md">
+              Software you rely on. Hardware built to last.
+            </h1>
+            <div className="text-slate-800 text-sm font-medium mt-4 sm:mt-8">
+              <p>Direct Procurement</p>
+              <p className="text-3xl font-semibold">Instant &amp; Quoted</p>
+            </div>
+            <Link
+              href="/shop"
+              className="inline-block bg-slate-800 text-white text-sm py-3 px-8 sm:py-4 sm:px-10 mt-4 sm:mt-8 rounded-md hover:bg-slate-900 hover:scale-103 active:scale-95 transition"
+            >
+              EXPLORE CATALOG
+            </Link>
+          </div>
+          <Image
+            className="sm:absolute bottom-4 right-4 md:right-8 w-full sm:max-w-xs rounded-2xl object-cover shadow-lg border border-white/60"
+            src="/hero-showcase.jpg"
+            alt="Global-Tech Software and Fleet Hardware Showcase"
+            width={420}
+            height={320}
+            priority
+          />
         </div>
 
-        {/* Headline */}
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-on-surface tracking-tight leading-[1.12] max-w-4xl mx-auto mb-6">
-          Official Tech Licenses &amp; Premium Dashcams, Delivered Across India.
-        </h1>
-
-        {/* Subtitle */}
-        <p className="text-base sm:text-lg text-on-surface-variant max-w-2xl mx-auto leading-relaxed mb-8">
-          The direct procurement store for developers, enterprises, and vehicle fleets. Instant digital keys or tracked express delivery with 100% compliant Indian GST invoices.
-        </p>
-
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto mb-10">
+        <div className="flex flex-col md:flex-row xl:flex-col gap-5 w-full xl:max-w-sm text-sm text-slate-600">
           <Link
-            href="#store"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-on-surface text-on-primary font-bold text-sm hover:bg-inverse-surface active:scale-[0.98] transition-all shadow-md"
+            href="/software"
+            className="flex-1 flex items-center justify-between w-full bg-orange-200 rounded-3xl p-6 px-8 group hover:shadow-md transition"
           >
-            <span className="material-symbols-outlined text-[19px]">shopping_bag</span>
-            <span>Browse Online Store</span>
+            <div>
+              <p className="text-3xl font-medium bg-gradient-to-r from-slate-800 to-[#b45309] bg-clip-text text-transparent max-w-44">
+                Software Licenses
+              </p>
+              <p className="flex items-center gap-1 mt-4 font-medium text-slate-700">
+                Browse keys{" "}
+                <ArrowRightIcon
+                  className="group-hover:ml-2 transition-all"
+                  size={18}
+                />
+              </p>
+            </div>
+            <span className="text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full bg-white/70 text-orange-800">
+              Instant
+            </span>
           </Link>
-          <button
-            type="button"
-            onClick={() => openQuoteModal()}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-surface-container-lowest text-on-surface font-bold text-sm border border-outline-variant/40 hover:bg-surface-container-low active:scale-[0.98] transition-all shadow-sm cursor-pointer"
+
+          <Link
+            href="/hardware"
+            className="flex-1 flex items-center justify-between w-full bg-blue-200 rounded-3xl p-6 px-8 group hover:shadow-md transition"
           >
-            <span>Request Volume Quote (RFQ)</span>
-            <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-          </button>
+            <div>
+              <p className="text-3xl font-medium bg-gradient-to-r from-slate-800 to-[#1d4ed8] bg-clip-text text-transparent max-w-44">
+                Fleet Dashcams
+              </p>
+              <p className="flex items-center gap-1 mt-4 font-medium text-slate-700">
+                View hardware{" "}
+                <ArrowRightIcon
+                  className="group-hover:ml-2 transition-all"
+                  size={18}
+                />
+              </p>
+            </div>
+            <span className="text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full bg-white/70 text-blue-800">
+              Pan-India
+            </span>
+          </Link>
         </div>
-
-        {/* Integrated Horizontal Trust Ribbon */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-outline-variant/30 border border-outline-variant/30 rounded-2xl bg-surface-container-lowest/80 backdrop-blur-sm overflow-hidden text-left">
-          <div className="flex items-center gap-3.5 p-4">
-            <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[20px]">bolt</span>
-            </div>
-            <div>
-              <p className="text-xs font-bold text-on-surface leading-tight">Instant Key Delivery</p>
-              <p className="text-[11px] text-on-surface-variant font-medium">(&lt;60s)</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3.5 p-4">
-            <div className="w-10 h-10 rounded-xl bg-tertiary-fixed/60 text-tertiary flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[20px]">verified_user</span>
-            </div>
-            <div>
-              <p className="text-xs font-bold text-on-surface leading-tight">100% GST Input Credit</p>
-              <p className="text-[11px] text-on-surface-variant font-medium">Valid Tax ITC</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3.5 p-4">
-            <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[20px]">local_shipping</span>
-            </div>
-            <div>
-              <p className="text-xs font-bold text-on-surface leading-tight">Free Pan-India Express</p>
-              <p className="text-[11px] text-on-surface-variant font-medium">Air Courier Delivery</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3.5 p-4">
-            <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[20px]">verified</span>
-            </div>
-            <div>
-              <p className="text-xs font-bold text-on-surface leading-tight">Direct Authorized Importer</p>
-              <p className="text-[11px] text-on-surface-variant font-medium">Genuine OEM License</p>
-            </div>
-          </div>
-        </div>
-
       </div>
-    </section>
+      <CategoriesMarquee />
+    </div>
   );
-}
+};
+
+export default Hero;
