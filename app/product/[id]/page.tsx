@@ -34,7 +34,7 @@ export default async function ProductPage({
   }
 
   return (
-    <main className="min-h-screen bg-slate-50">
+    <main id="store" className="min-h-screen bg-white">
       <Navbar />
       <ProductDetailsView product={product} />
       <Footer />

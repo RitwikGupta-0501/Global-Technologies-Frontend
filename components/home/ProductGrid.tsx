@@ -1,6 +1,15 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import {
+  Check,
+  ChevronDown,
+  ChevronsUpDown,
+  ChevronUp,
+  RotateCcw,
+  SearchX,
+  SlidersHorizontal,
+} from "lucide-react";
 import ProductCard from "../ProductCard";
 import { ProductSchema } from "@/api/models/ProductSchema";
 
@@ -82,7 +91,7 @@ export default function ProductGrid({ products, initialCategory = "All Products"
     <div className="space-y-8">
       {!hideCategoryFilter && categories.length > 1 && (
         <div>
-          <h4 className="text-[11px] font-bold uppercase tracking-wider text-outline mb-3">
+          <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">
             Category
           </h4>
           <div className="space-y-1">
@@ -95,12 +104,12 @@ export default function ProductGrid({ products, initialCategory = "All Products"
                 }}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left cursor-pointer ${
                   selectedCategory === cat
-                    ? "bg-on-surface text-on-primary font-bold"
-                    : "text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+                    ? "bg-slate-800 text-white font-bold"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                 }`}
               >
                 <span>{cat}</span>
-                {selectedCategory === cat && <span className="material-symbols-outlined text-[16px]">check</span>}
+                {selectedCategory === cat && <Check size={16} aria-hidden="true" />}
               </button>
             ))}
           </div>
@@ -108,21 +117,21 @@ export default function ProductGrid({ products, initialCategory = "All Products"
       )}
 
       <div>
-        <h4 className="text-[11px] font-bold uppercase tracking-wider text-outline mb-3">
+        <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">
           Brand / Feature
         </h4>
         <div className="space-y-1 max-h-48 overflow-y-auto pr-1">
           {brands.map((b) => (
-            <label key={b} className="flex items-center gap-3 py-1 px-1 cursor-pointer group rounded-lg hover:bg-surface-container-low transition-colors">
+            <label key={b} className="flex items-center gap-3 py-1 px-1 cursor-pointer group rounded-lg hover:bg-slate-100 transition-colors">
               <input
                 type="radio"
                 name="brand"
                 value={b}
                 checked={selectedBrand === b}
                 onChange={(e) => setSelectedBrand(e.target.value)}
-                className="w-4 h-4 text-primary border-outline-variant focus:ring-primary accent-primary"
+                className="w-4 h-4 text-green-600 border-slate-300 focus:ring-green-500 accent-green-600"
               />
-              <span className="text-xs font-semibold text-on-surface-variant group-hover:text-primary transition-colors">
+              <span className="text-xs font-semibold text-slate-600 group-hover:text-green-700 transition-colors">
                 {b}
               </span>
             </label>
@@ -131,7 +140,7 @@ export default function ProductGrid({ products, initialCategory = "All Products"
       </div>
 
       <div>
-        <h4 className="text-[11px] font-bold uppercase tracking-wider text-outline mb-3">
+        <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">
           Maximum Price: ₹{currentMaxPrice.toLocaleString("en-IN")}
         </h4>
         <div className="pt-2">
@@ -142,9 +151,9 @@ export default function ProductGrid({ products, initialCategory = "All Products"
             step={Math.max(1, Math.floor(maxAvailablePrice / 100))}
             value={currentMaxPrice}
             onChange={(e) => setUserPrice(Number(e.target.value))}
-            className="w-full h-2 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary"
+            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-green-600"
           />
-          <div className="flex justify-between text-[11px] text-on-surface-variant mt-2 font-mono">
+          <div className="flex justify-between text-[11px] text-slate-500 mt-2 font-mono">
             <span>₹0</span>
             <span>₹{maxAvailablePrice.toLocaleString("en-IN")}</span>
           </div>
@@ -154,9 +163,9 @@ export default function ProductGrid({ products, initialCategory = "All Products"
       {activeFilterCount > 0 && (
         <button
           onClick={resetFilters}
-          className="w-full py-2.5 px-3 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+          className="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
         >
-          <span className="material-symbols-outlined text-[16px]">refresh</span>
+          <RotateCcw size={15} aria-hidden="true" />
           <span>Reset Filters</span>
         </button>
       )}
@@ -169,25 +178,27 @@ export default function ProductGrid({ products, initialCategory = "All Products"
         <div className="w-full sm:w-auto lg:hidden">
           <button
             onClick={() => setIsMobileFilterOpen(!isMobileFilterOpen)}
-            className="w-full flex items-center justify-between px-4 py-3 bg-surface-container-lowest border border-outline-variant/30 rounded-2xl shadow-sm font-bold text-xs text-on-surface cursor-pointer"
+            className="w-full flex items-center justify-between px-4 py-3 bg-white border border-slate-200 rounded-2xl shadow-sm font-bold text-xs text-slate-800 cursor-pointer"
           >
             <span className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-primary" aria-hidden="true">filter_list</span>
+              <SlidersHorizontal size={16} className="text-green-600" aria-hidden="true" />
               <span>Filter Catalog</span>
               {activeFilterCount > (initialCategory !== "All Products" ? 1 : 0) && (
-                <span className="bg-primary text-on-primary text-[10px] px-2 py-0.5 rounded-full font-bold">
+                <span className="bg-green-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">
                   {activeFilterCount - (initialCategory !== "All Products" ? 1 : 0)}
                 </span>
               )}
             </span>
-            <span className="material-symbols-outlined" aria-hidden="true">
-              {isMobileFilterOpen ? "expand_less" : "expand_more"}
-            </span>
+            {isMobileFilterOpen ? (
+              <ChevronUp size={18} aria-hidden="true" />
+            ) : (
+              <ChevronDown size={18} aria-hidden="true" />
+            )}
           </button>
         </div>
 
         <div className="w-full sm:w-auto flex items-center gap-3 ml-auto">
-          <label htmlFor="sort-products" className="text-xs font-bold text-on-surface-variant hidden sm:block">
+          <label htmlFor="sort-products" className="text-xs font-bold text-slate-600 hidden sm:block">
             Sort by:
           </label>
           <div className="relative w-full sm:w-48">
@@ -195,23 +206,21 @@ export default function ProductGrid({ products, initialCategory = "All Products"
               id="sort-products"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="w-full appearance-none bg-surface-container-lowest border border-outline-variant/30 text-on-surface text-xs font-semibold rounded-2xl px-4 py-3 pr-10 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all cursor-pointer shadow-sm"
+              className="w-full appearance-none bg-white border border-slate-200 text-slate-800 text-xs font-semibold rounded-2xl px-4 py-3 pr-10 focus:outline-none focus:ring-2 focus:ring-green-500/20 focus:border-green-600 transition-all cursor-pointer shadow-sm"
             >
               <option value="featured">Featured / Recommended</option>
               <option value="price_asc">Price: Low to High</option>
               <option value="price_desc">Price: High to Low</option>
               <option value="name_asc">Name: A to Z</option>
             </select>
-            <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-[18px] text-outline pointer-events-none" aria-hidden="true">
-              unfold_more
-            </span>
+            <ChevronsUpDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" aria-hidden="true" />
           </div>
         </div>
       </div>
 
       <div className="lg:hidden mb-6">
         {isMobileFilterOpen && (
-          <div className="bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant/30 shadow-sm animate-in fade-in duration-200">
+          <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm animate-in fade-in duration-200">
             {filterContent}
           </div>
         )}
@@ -219,11 +228,11 @@ export default function ProductGrid({ products, initialCategory = "All Products"
 
       <div className="flex flex-col lg:flex-row gap-10">
         <aside className="hidden lg:block w-64 shrink-0">
-          <div className="sticky top-28 bg-surface-container-lowest rounded-3xl p-6 border border-outline-variant/30 shadow-sm">
-            <h3 className="font-extrabold text-on-surface text-base mb-6 tracking-tight flex items-center justify-between">
+          <div className="sticky top-8 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+            <h3 className="font-bold text-slate-800 text-base mb-6 tracking-tight flex items-center justify-between">
               <span>Filters</span>
               {activeFilterCount > (initialCategory !== "All Products" ? 1 : 0) && (
-                <span className="text-[11px] font-bold text-primary bg-primary-container px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-bold text-green-700 bg-green-100 px-2 py-0.5 rounded-full">
                   {activeFilterCount - (initialCategory !== "All Products" ? 1 : 0)} active
                 </span>
               )}
@@ -239,19 +248,19 @@ export default function ProductGrid({ products, initialCategory = "All Products"
                 <ProductCard key={product.id} product={product} />
               ))
             ) : (
-              <div className="col-span-full py-16 px-6 text-center bg-surface-container-lowest rounded-3xl border border-outline-variant/30 flex flex-col items-center justify-center">
-                <div className="w-12 h-12 rounded-2xl bg-surface-container-low text-on-surface-variant flex items-center justify-center mb-3">
-                  <span className="material-symbols-outlined text-[24px]">search_off</span>
+              <div className="col-span-full py-16 px-6 text-center bg-white rounded-3xl border border-slate-200 flex flex-col items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mb-3">
+                  <SearchX size={24} aria-hidden="true" />
                 </div>
-                <h3 className="text-base font-bold text-on-surface mb-1">No products match your criteria</h3>
-                <p className="text-xs text-on-surface-variant max-w-sm mb-4">
+                <h3 className="text-base font-bold text-slate-800 mb-1">No products match your criteria</h3>
+                <p className="text-xs text-slate-500 max-w-sm mb-4">
                   We couldn&apos;t find any inventory matching your exact filters. Adjust your criteria or clear filters to view the full catalog.
                 </p>
                 <button
                   onClick={resetFilters}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-primary text-on-primary text-xs font-bold hover:bg-primary-container transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-slate-800 text-white text-xs font-bold hover:bg-slate-900 transition-colors cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[16px]">refresh</span>
+                  <RotateCcw size={15} aria-hidden="true" />
                   <span>Reset All Filters</span>
                 </button>
               </div>
