@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 48" fill="none">
+  <circle cx="18" cy="24" r="12" fill="#0F172A"/><path d="M10 28c5-8 11-11 17-12-2 6-5 12-12 16l-5-4z" fill="#F97316"/>
+  <text x="38" y="25" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="700" fill="#0F172A" letter-spacing="-0.02em">Dept. of Space</text>
+  <text x="38" y="38" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="8.5" font-weight="600" fill="#F97316" letter-spacing="0.06em">ISRO / DOS</text>
+</svg>
