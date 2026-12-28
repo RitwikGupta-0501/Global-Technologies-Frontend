@@ -352,8 +352,41 @@ export const enterpriseClients: EnterpriseClient[] = [
   { id: "hyundai-motors", name: "Hyundai Motors India", sector: "Automotive & Industrial", logoPath: "/logos/clients/hyundai.svg" },
 ];
 
-export const featuredClients: FeaturedLogo[] = enterpriseClients
-  .filter((c): c is EnterpriseClient & { logoPath: string } => Boolean(c.logoPath))
+// Balanced 5-wave ordering (4 slots per wave) for aspect-ratio harmony & sector diversity
+const FEATURED_CLIENT_ORDER = [
+  // Wave 1 — Flagship Enterprise & Defence
+  "infosys",
+  "airbus",
+  "siemens",
+  "ministry-of-defence",
+  // Wave 2 — Global Tech & Advisory
+  "samsung-rd",
+  "deloitte",
+  "philips",
+  "kpmg",
+  // Wave 3 — Aerospace, BFSI & Space
+  "honeywell",
+  "citibank",
+  "morgan-stanley",
+  "department-of-space",
+  // Wave 4 — Automotive & Engineering (all wide horizontal wordmarks)
+  "hyundai-motors",
+  "lt-infotech",
+  "mahindra",
+  "kia-motors",
+  // Wave 5 — Iconic Emblems & Institutions (all compact square/rounded marks)
+  "iit-mumbai",
+  "wipro",
+  "hewlett-packard",
+  "mastercard",
+];
+
+export const featuredClients: FeaturedLogo[] = FEATURED_CLIENT_ORDER.map((id) =>
+  enterpriseClients.find((c) => c.id === id)
+)
+  .filter((c): c is EnterpriseClient & { logoPath: string } =>
+    Boolean(c && c.logoPath)
+  )
   .map((c) => ({
     id: c.id,
     name: c.name,

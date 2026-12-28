@@ -2,8 +2,7 @@ import Banner from "~/components/Banner";
 import Navbar from "~/components/Navbar";
 import Hero from "~/components/home/Hero";
 import TrustedPartnersGrid from "~/components/home/TrustedPartnersGrid";
-import LatestProducts from "~/components/home/LatestProducts";
-import BestSelling from "~/components/home/BestSelling";
+import FeaturedProducts from "~/components/home/FeaturedProducts";
 import TrustedClientsMarquee from "~/components/home/TrustedClientsMarquee";
 import OurSpec from "~/components/home/OurSpec";
 import Newsletter from "~/components/home/Newsletter";
@@ -41,8 +40,7 @@ export default async function Home() {
       <main id="store" className="bg-white">
         <Hero />
         <TrustedPartnersGrid />
-        <LatestProducts products={products} />
-        <BestSelling products={products} />
+        <FeaturedProducts products={products} />
         <TrustedClientsMarquee />
         <OurSpec />
         <Newsletter />

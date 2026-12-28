@@ -1,7 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Pause, Play } from "lucide-react";
+import React, {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 
 export interface LogoCarouselItem {
   id: string;
@@ -80,21 +85,26 @@ export default function LogoCarousel({
     getReducedMotionSnapshot,
     getReducedMotionServerSnapshot
   );
-  const [waveIndex, setWaveIndex] = useState(0);
-  const [userPaused, setUserPaused] = useState(false);
-  const playing = !reducedMotion && !userPaused;
 
+  const [inView, setInView] = useState(false);
+  const [hovered, setHovered] = useState(false);
+
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const currentRowRef = useRef<HTMLDivElement | null>(null);
+  const hasEnteredRef = useRef(false);
   const waveIndexRef = useRef(0);
-  const playingRef = useRef(playing);
+  const shouldPlayRef = useRef(false);
   const reducedMotionRef = useRef(reducedMotion);
   const timerRef = useRef<number | null>(null);
 
+  const shouldPlay = inView && !hovered && !reducedMotion && waveCount > 1;
+  const isRevealed = inView || reducedMotion;
+
   useEffect(() => {
-    playingRef.current = playing;
+    shouldPlayRef.current = shouldPlay;
     reducedMotionRef.current = reducedMotion;
-  }, [playing, reducedMotion]);
+  }, [shouldPlay, reducedMotion]);
 
   const getWaveItems = useCallback(
     (index: number) => {
@@ -244,9 +254,7 @@ export default function LogoCarousel({
             const y = startOffset * remaining;
             const blur = maxBlur * remaining;
             const opacity =
-              progress < 0.08
-                ? 0
-                : Math.min(1, (progress - 0.08) / 0.52);
+              progress < 0.08 ? 0 : Math.min(1, (progress - 0.08) / 0.52);
             return {
               offset,
               transform: `translateY(${y.toFixed(3)}px) translateZ(0)`,
@@ -277,7 +285,6 @@ export default function LogoCarousel({
       const previousRow = currentRowRef.current;
 
       waveIndexRef.current = targetIndex;
-      setWaveIndex(targetIndex);
 
       const nextRow = createRowElement(getWaveItems(targetIndex));
       stage.appendChild(nextRow);
@@ -305,23 +312,46 @@ export default function LogoCarousel({
 
   const startTimer = useCallback(() => {
     stopTimer();
-    if (!playingRef.current || waveCount <= 1) return;
+    if (!shouldPlayRef.current) return;
     timerRef.current = window.setInterval(() => {
       transitionToWave(waveIndexRef.current + 1, 1);
     }, intervalMs);
-  }, [intervalMs, stopTimer, transitionToWave, waveCount]);
+  }, [intervalMs, stopTimer, transitionToWave]);
 
+  // Observe when the carousel scrolls into view
+  useEffect(() => {
+    const node = wrapperRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          setInView(entry.isIntersecting);
+        });
+      },
+      { threshold: 0.35, rootMargin: "0px 0px -60px 0px" }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  // Animate Wave 1 in the first time the user scrolls into the section
   useEffect(() => {
     const stage = stageRef.current;
-    if (stage && !currentRowRef.current && items.length > 0) {
-      const initialRow = createRowElement(getWaveItems(0));
-      stage.appendChild(initialRow);
-      currentRowRef.current = initialRow;
-    }
-  }, [createRowElement, getWaveItems, items.length]);
+    if (!stage || items.length === 0) return;
 
+    if (inView && !hasEnteredRef.current) {
+      hasEnteredRef.current = true;
+      transitionToWave(0, 1, reducedMotionRef.current);
+    } else if (!currentRowRef.current && reducedMotionRef.current) {
+      transitionToWave(0, 1, true);
+    }
+  }, [inView, items.length, transitionToWave]);
+
+  // Start/stop auto-cycling based on viewport visibility, hover, and tab focus
   useEffect(() => {
-    if (playing) {
+    if (shouldPlay) {
       startTimer();
     } else {
       stopTimer();
@@ -330,7 +360,7 @@ export default function LogoCarousel({
     const handleVisibilityChange = () => {
       if (document.hidden) {
         stopTimer();
-      } else if (playingRef.current) {
+      } else if (shouldPlayRef.current) {
         startTimer();
       }
     };
@@ -341,25 +371,22 @@ export default function LogoCarousel({
       stopTimer();
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
-  }, [playing, startTimer, stopTimer]);
-
-  const handleTogglePlay = () => {
-    setUserPaused((prev) => !prev);
-  };
-
-  const handleSelectWave = (index: number) => {
-    if (index === waveIndexRef.current) return;
-    transitionToWave(index, index < waveIndexRef.current ? -1 : 1);
-    if (playingRef.current) {
-      startTimer();
-    }
-  };
+  }, [shouldPlay, startTimer, stopTimer]);
 
   return (
     <div
-      className="w-full"
+      ref={wrapperRef}
       aria-roledescription="carousel"
       aria-label={ariaLabel}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setHovered(true)}
+      onBlur={() => setHovered(false)}
+      style={{
+        opacity: isRevealed ? 1 : 0,
+        transform: isRevealed ? "translateY(0px)" : "translateY(16px)",
+      }}
+      className="w-full transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none"
     >
       <div className="w-full py-12 sm:py-16 px-6 bg-slate-50/80 border-y border-slate-100 overflow-hidden">
         <div
@@ -368,46 +395,6 @@ export default function LogoCarousel({
           className="max-w-4xl mx-auto grid place-items-center min-h-[120px] sm:min-h-[72px]"
         />
       </div>
-
-      {waveCount > 1 && (
-        <div className="mt-4 flex items-center justify-center gap-3">
-          <div className="flex items-center gap-1.5" aria-label="Logo groups">
-            {Array.from({ length: waveCount }).map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => handleSelectWave(idx)}
-                aria-label={`Show logo group ${idx + 1}`}
-                aria-current={idx === waveIndex ? "true" : undefined}
-                className={`h-1.5 rounded-full transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 ${
-                  idx === waveIndex
-                    ? "w-5 bg-slate-800"
-                    : "w-1.5 bg-slate-300 hover:bg-slate-400"
-                }`}
-              />
-            ))}
-          </div>
-
-          <button
-            type="button"
-            onClick={handleTogglePlay}
-            aria-label={
-              playing
-                ? reducedMotion
-                  ? "Pause logo rotation"
-                  : "Pause logo animation"
-                : "Play logo animation"
-            }
-            className="inline-flex items-center justify-center h-6 w-6 rounded-full text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
-          >
-            {playing ? (
-              <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-            ) : (
-              <Play className="w-3.5 h-3.5" aria-hidden="true" />
-            )}
-          </button>
-        </div>
-      )}
     </div>
   );
 }

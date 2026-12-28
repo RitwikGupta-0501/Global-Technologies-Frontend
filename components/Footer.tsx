@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, ShieldCheck } from "lucide-react";
 
 const Footer = () => {
   const linkSections = [
@@ -23,6 +23,19 @@ const Footer = () => {
       ],
     },
     {
+      title: "LEGAL & TRUST",
+      links: [
+        { text: "Privacy Policy", path: "/about#privacy", icon: null },
+        { text: "Terms of Sale", path: "/about#terms", icon: null },
+        {
+          text: "License & Refund Policy",
+          path: "/about#refund-policy",
+          icon: null,
+        },
+        { text: "GST & Compliance", path: "/about#compliance", icon: null },
+      ],
+    },
+    {
       title: "CONTACT",
       links: [
         { text: "+91 80 4123 8900", path: "tel:+918041238900", icon: Phone },
@@ -37,10 +50,10 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="mx-6 bg-white">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row items-start justify-between gap-10 py-10 border-b border-slate-500/30 text-slate-500">
-          <div>
+    <footer className="bg-slate-50 border-t border-slate-200 mt-12">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 py-12 border-b border-slate-200 text-slate-600">
+          <div className="lg:col-span-4">
             <Link href="/" className="inline-block">
               <Image
                 src="/logo.png"
@@ -50,29 +63,42 @@ const Footer = () => {
                 className="h-10 w-auto object-contain"
               />
             </Link>
-            <p className="max-w-[410px] mt-6 text-sm leading-relaxed">
+            <p className="max-w-sm mt-5 text-sm leading-relaxed text-slate-600">
               Global-Tech is your direct B2B procurement partner for official
               enterprise software licenses and fleet-grade dashcam hardware —
               backed by 100% GST-compliant invoicing across India.
             </p>
+            <div className="mt-5 inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700">
+              <ShieldCheck
+                size={14}
+                className="text-green-600 shrink-0"
+                aria-hidden="true"
+              />
+              <span>Authorized Reseller &middot; GSTIN Tax Invoicing</span>
+            </div>
           </div>
-          <div className="flex flex-wrap justify-between w-full md:w-[48%] gap-5 text-sm">
-            {linkSections.map((section, index) => (
-              <div key={index}>
-                <h3 className="font-medium text-slate-700 md:mb-5 mb-3">
+
+          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8 text-sm">
+            {linkSections.map((section) => (
+              <div key={section.title}>
+                <h3 className="text-xs font-semibold tracking-wider text-slate-900 mb-4">
                   {section.title}
                 </h3>
                 <ul className="space-y-2.5">
-                  {section.links.map((link, i) => {
+                  {section.links.map((link) => {
                     const Icon = link.icon;
                     return (
-                      <li key={i} className="flex items-center gap-2">
+                      <li key={link.text} className="flex items-center gap-2">
                         {Icon && (
-                          <Icon size={15} className="text-slate-400 shrink-0" />
+                          <Icon
+                            size={14}
+                            className="text-slate-400 shrink-0"
+                            aria-hidden="true"
+                          />
                         )}
                         <Link
                           href={link.path}
-                          className="hover:underline transition"
+                          className="text-slate-600 hover:text-slate-900 hover:underline transition-colors"
                         >
                           {link.text}
                         </Link>
@@ -84,10 +110,14 @@ const Footer = () => {
             ))}
           </div>
         </div>
-        <p className="py-4 text-sm text-slate-500">
-          Copyright {new Date().getFullYear()} © Global-Tech Systems Pvt. Ltd.
-          All Rights Reserved.
-        </p>
+
+        <div className="py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+          <p>
+            Copyright {new Date().getFullYear()} &copy; Global-Tech Systems Pvt.
+            Ltd. All Rights Reserved.
+          </p>
+          <p>Serving Indian enterprises &amp; developers since 1994.</p>
+        </div>
       </div>
     </footer>
   );
