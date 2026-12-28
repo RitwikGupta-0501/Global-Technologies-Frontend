@@ -74,6 +74,11 @@
   .animate-marquee-scroll {
     animation: none !important;
     width: 100% !important;
+    min-width: 0 !important;
     overflow-x: auto !important;
+  }
+
+  .marquee-duplicate {
+    display: none !important;
   }
 }

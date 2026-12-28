@@ -16,23 +16,60 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
+import Image from "next/image";
 import { allPartners, BrandItem } from "@/lib/partners-data";
+import {
+  allOemSuppliers,
+  enterpriseClients,
+  EnterpriseClient,
+  OemSupplier,
+} from "@/lib/trust-data";
 import { useRequestQuote } from "~/context/RequestQuoteContext";
 import { ProductSchema } from "@/api/models/ProductSchema";
 
 export default function PartnersContent() {
   const searchParams = useSearchParams();
+  const paramsKey = searchParams.toString();
   const initialCategory = searchParams.get("category");
   const initialBrand = searchParams.get("brand");
+  const initialSearch = searchParams.get("search");
+  const initialOem = searchParams.get("oem");
 
+  const [prevParamsKey, setPrevParamsKey] = useState(paramsKey);
   const [activeCategory, setActiveCategory] = useState<"all" | "Software" | "Hardware">(
     initialCategory === "Software" || initialCategory === "Hardware"
       ? initialCategory
       : "all"
   );
   const [searchQuery, setSearchQuery] = useState(
-    initialBrand ? (allPartners.find((p) => p.id === initialBrand)?.name || "") : ""
+    initialSearch ||
+      (initialBrand ? allPartners.find((p) => p.id === initialBrand)?.name || "" : "")
   );
+  const [oemSearchQuery, setOemSearchQuery] = useState(initialOem || initialSearch || "");
+
+  if (paramsKey !== prevParamsKey) {
+    setPrevParamsKey(paramsKey);
+    if (initialCategory === "Software" || initialCategory === "Hardware") {
+      setActiveCategory(initialCategory);
+    } else if (initialCategory === "all") {
+      setActiveCategory("all");
+    }
+
+    if (initialSearch !== null) {
+      setSearchQuery(initialSearch);
+    } else if (initialBrand) {
+      setSearchQuery(allPartners.find((p) => p.id === initialBrand)?.name || "");
+    }
+
+    if (initialOem !== null) {
+      setOemSearchQuery(initialOem);
+    } else if (initialSearch !== null) {
+      setOemSearchQuery(initialSearch);
+    }
+  }
+  const [activeClientSector, setActiveClientSector] = useState<
+    "all" | EnterpriseClient["sector"]
+  >("all");
 
   // Partnership form states
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -72,6 +109,40 @@ export default function PartnersContent() {
     });
   }, [activeCategory, searchQuery]);
 
+  const filteredOems = useMemo(() => {
+    const q = oemSearchQuery.toLowerCase().trim();
+    if (!q) return allOemSuppliers;
+    return allOemSuppliers.filter(
+      (oem) =>
+        oem.name.toLowerCase().includes(q) ||
+        oem.products.toLowerCase().includes(q) ||
+        oem.tier.toLowerCase().includes(q)
+    );
+  }, [oemSearchQuery]);
+
+  const filteredClients = useMemo(() => {
+    if (activeClientSector === "all") return enterpriseClients;
+    return enterpriseClients.filter((c) => c.sector === activeClientSector);
+  }, [activeClientSector]);
+
+  const handleQuoteOem = (oem: OemSupplier) => {
+    const oemQuoteProduct: ProductSchema = {
+      id: 0,
+      name: `${oem.name} Commercial Licensing`,
+      category: "Software",
+      type: oem.tier,
+      price_type: "quote",
+      slug: oem.id,
+      description: `${oem.name} — ${oem.products}`,
+      price: "0",
+      rating: 5,
+      reviews: 0,
+      features: [oem.products],
+      images: ["/logo.png"],
+    };
+    openQuoteModal(oemQuoteProduct);
+  };
+
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -110,7 +181,7 @@ export default function PartnersContent() {
           <div className="max-w-3xl space-y-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-mono font-bold uppercase tracking-wider">
               <ShieldCheck size={15} aria-hidden="true" />
-              <span>Official Direct OEM Alliances</span>
+              <span>Serving Since 1994 &middot; TechSmith Exclusive India Distributor</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-semibold text-slate-800 tracking-tight leading-tight">
@@ -118,17 +189,24 @@ export default function PartnersContent() {
             </h1>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-              Direct commercial agreements with global enterprise software publishers and automotive telematics hardware manufacturers. Certified volume licensing, authorized national warranty coverage, and dedicated B2B account SLAs.
+              Direct commercial agreements with 40+ global enterprise software publishers and automotive telematics hardware manufacturers. Certified volume licensing, authorized national warranty coverage, and dedicated B2B account SLAs.
             </p>
 
             {/* Fast Jump Links */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
-                href="#directory"
+                href="#oem-directory"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 text-white font-semibold text-xs sm:text-sm shadow-sm hover:bg-slate-900 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2"
               >
                 <Search size={17} aria-hidden="true" />
-                <span>Browse Directory ({allPartners.length} Brands)</span>
+                <span>All {allOemSuppliers.length} Software OEMs</span>
+              </a>
+              <a
+                href="#enterprise-clients"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 hover:border-green-600 text-slate-700 hover:text-green-700 bg-white font-semibold text-xs sm:text-sm transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2"
+              >
+                <Building2 size={17} aria-hidden="true" />
+                <span>{enterpriseClients.length}+ Enterprise Clients</span>
               </a>
               <a
                 href="#become-a-partner"
@@ -143,8 +221,8 @@ export default function PartnersContent() {
           {/* Quick Stats Grid */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-10 mt-10 border-t border-slate-200">
             <div className="space-y-1">
-              <div className="text-2xl sm:text-3xl font-bold text-green-600 font-mono">16+</div>
-              <div className="text-xs text-slate-600 font-medium">Direct Global OEM Partners</div>
+              <div className="text-2xl sm:text-3xl font-bold text-green-600 font-mono">40+</div>
+              <div className="text-xs text-slate-600 font-medium">Authorized Global OEMs</div>
             </div>
             <div className="space-y-1">
               <div className="text-2xl sm:text-3xl font-bold text-slate-800 font-mono">100%</div>
@@ -286,6 +364,193 @@ export default function PartnersContent() {
               </button>
             </div>
           )}
+        </section>
+
+        {/* Complete 41-OEM Software & Tools Supplier Directory */}
+        <section id="oem-directory" className="space-y-6 scroll-mt-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-800">
+                Complete OEM &amp; Software Supplier Directory ({allOemSuppliers.length})
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                Authorized Indian procurement for {allOemSuppliers.length} specialized software publishers &amp; developer toolmakers — and many more on request.
+              </p>
+            </div>
+
+            <div className="relative w-full sm:w-72">
+              <label htmlFor="oem-directory-search" className="sr-only">
+                Search OEM suppliers and tools
+              </label>
+              <Search
+                size={16}
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                id="oem-directory-search"
+                type="search"
+                value={oemSearchQuery}
+                onChange={(e) => setOemSearchQuery(e.target.value)}
+                placeholder="Filter 41 OEMs or tools..."
+                className="w-full pl-9 pr-10 py-2.5 text-xs bg-white border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-green-600 focus:ring-2 focus:ring-green-500/20 transition-all"
+              />
+              {oemSearchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setOemSearchQuery("")}
+                  aria-label="Clear OEM filter"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-slate-500 hover:text-slate-800 rounded-lg transition-colors cursor-pointer"
+                >
+                  <X size={16} aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {filteredOems.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filteredOems.map((oem) => (
+                <div
+                  key={oem.id}
+                  className="bg-white border border-slate-200 hover:border-green-300 rounded-2xl p-4 flex items-center justify-between gap-4 transition-all hover:shadow-sm"
+                >
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex items-center gap-2.5">
+                      {oem.logoPath ? (
+                        <Image
+                          src={oem.logoPath}
+                          alt={oem.name}
+                          width={110}
+                          height={24}
+                          unoptimized
+                          className="h-6 w-auto max-w-[110px] object-contain"
+                        />
+                      ) : (
+                        <span className="text-sm font-bold text-slate-800 truncate">
+                          {oem.name}
+                        </span>
+                      )}
+                      {oem.tier === "Exclusive India Distributor" && (
+                        <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-green-100 text-green-700 shrink-0">
+                          Exclusive
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-slate-600 truncate" title={oem.products}>
+                      {oem.products}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleQuoteOem(oem)}
+                    className="shrink-0 px-3 py-2 rounded-xl bg-slate-100 hover:bg-green-100 text-slate-700 hover:text-green-700 text-xs font-semibold transition-colors cursor-pointer min-h-[38px]"
+                    aria-label={`Request quote for ${oem.name}`}
+                  >
+                    Quote
+                  </button>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="py-12 px-6 text-center bg-slate-50 border border-slate-200 rounded-2xl">
+              <p className="text-sm font-semibold text-slate-800">
+                No OEMs matching &ldquo;{oemSearchQuery}&rdquo;
+              </p>
+              <p className="text-xs text-slate-500 mt-1">
+                We source virtually any commercial software license on request.
+              </p>
+              <button
+                type="button"
+                onClick={() => setOemSearchQuery("")}
+                className="mt-3 px-4 py-2 text-xs font-semibold text-white bg-slate-800 rounded-xl hover:bg-slate-900 transition-colors cursor-pointer"
+              >
+                Show All {allOemSuppliers.length} OEMs
+              </button>
+            </div>
+          )}
+        </section>
+
+        {/* Enterprise, Defence & Academic Clients Section */}
+        <section id="enterprise-clients" className="space-y-6 scroll-mt-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-800">
+                Enterprise, Defence &amp; Academic Clients ({enterpriseClients.length}+)
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                Trusted procurement partner for India&apos;s leading technology enterprises, defence organizations, banks, and premier universities.
+              </p>
+            </div>
+
+            <div
+              role="group"
+              aria-label="Filter clients by sector"
+              className="flex flex-wrap items-center gap-1.5"
+            >
+              {(
+                [
+                  "all",
+                  "Enterprise & IT",
+                  "Defence & Government",
+                  "Automotive & Industrial",
+                  "BFSI & Consulting",
+                  "Academic & Research",
+                  "Retail & Media",
+                ] as const
+              ).map((sector) => (
+                <button
+                  key={sector}
+                  type="button"
+                  aria-pressed={activeClientSector === sector}
+                  onClick={() => setActiveClientSector(sector)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                    activeClientSector === sector
+                      ? "bg-slate-800 text-white shadow-sm"
+                      : "bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200"
+                  }`}
+                >
+                  {sector === "all" ? `All (${enterpriseClients.length})` : sector}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
+            {filteredClients.map((client) => (
+              <div
+                key={client.id}
+                className="bg-slate-50/70 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-2.5"
+              >
+                {client.logoPath ? (
+                  <div className="h-8 flex items-center">
+                    <Image
+                      src={client.logoPath}
+                      alt={client.name}
+                      width={130}
+                      height={28}
+                      unoptimized
+                      className="h-7 w-auto max-w-[130px] object-contain"
+                    />
+                  </div>
+                ) : (
+                  <div className="h-8 flex items-center">
+                    <span className="text-sm font-bold text-slate-800 leading-tight">
+                      {client.name}
+                    </span>
+                  </div>
+                )}
+                <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/70">
+                  <span className="text-[11px] font-medium text-slate-600 truncate">
+                    {client.name}
+                  </span>
+                  <span className="text-[10px] font-mono text-slate-500 shrink-0">
+                    {client.sector.split(" ")[0]}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* Become a Partner Section */}

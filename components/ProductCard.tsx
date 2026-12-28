@@ -22,19 +22,19 @@ const ProductCard = ({ product }: { product: ProductSchema }) => {
   return (
     <Link
       href={`/product/${product.id}-${product.slug}`}
-      className="group max-xl:mx-auto block"
+      className="group block w-full"
     >
-      <div className="bg-[#F5F5F5] h-44 sm:w-60 sm:h-68 rounded-lg flex items-center justify-center overflow-hidden p-4">
+      <div className="bg-slate-100/80 border border-slate-200/70 h-52 sm:h-60 w-full rounded-xl flex items-center justify-center overflow-hidden p-4 group-hover:border-slate-300 transition-colors">
         <Image
           width={500}
           height={500}
-          className="max-h-32 sm:max-h-44 w-auto object-contain group-hover:scale-110 transition duration-300"
+          className="max-h-36 sm:max-h-44 w-auto object-contain group-hover:scale-105 transition duration-300"
           src={imageUrl}
           alt={product.name}
           unoptimized={imageUrl.startsWith("http")}
         />
       </div>
-      <div className="flex justify-between items-start gap-3 text-sm text-slate-800 pt-2.5 max-w-60">
+      <div className="flex justify-between items-start gap-3 text-sm text-slate-800 pt-3 w-full">
         <div className="min-w-0">
           <p className="font-medium truncate">{product.name}</p>
           {hasReviews ? (
