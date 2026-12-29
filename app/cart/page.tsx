@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Trash2Icon } from "lucide-react";
+import { ArrowRight, ShoppingBag, Trash2Icon } from "lucide-react";
 import Navbar from "~/components/Navbar";
 import Footer from "~/components/Footer";
 import PageTitle from "~/components/PageTitle";
@@ -123,16 +123,53 @@ export default function CartPage() {
             </div>
           </div>
         ) : (
-          <div className="min-h-[70vh] mx-6 flex flex-col items-center justify-center text-slate-400 gap-4">
-            <h1 className="text-2xl sm:text-4xl font-semibold">
-              Your cart is empty
-            </h1>
-            <Link
-              href="/shop"
-              className="px-6 py-2.5 bg-slate-800 text-white text-sm rounded-md hover:bg-slate-900 transition"
-            >
-              Browse Products
-            </Link>
+          <div className="bg-white min-h-[65vh] flex items-center justify-center px-6 py-16">
+            <div className="text-center max-w-2xl mx-auto">
+              <div
+                className="animate-blur-reveal mx-auto mb-5 flex justify-center text-slate-500"
+                style={{ animationDelay: "0ms" }}
+              >
+                <ShoppingBag size={44} strokeWidth={1.6} aria-hidden="true" />
+              </div>
+
+              <h1
+                className="animate-blur-reveal text-4xl sm:text-5xl font-semibold tracking-tight leading-tight bg-gradient-to-b from-slate-900 via-slate-700 to-green-600 bg-clip-text text-transparent"
+                style={{ animationDelay: "90ms" }}
+              >
+                Your cart is empty.
+              </h1>
+
+              <p
+                className="animate-blur-reveal mt-3 text-sm sm:text-base text-slate-600 leading-relaxed"
+                style={{ animationDelay: "160ms" }}
+              >
+                Add commercial software licenses or fleet dashcams to check out
+                with instant GST-compliant invoicing.
+              </p>
+
+              <div
+                className="animate-blur-reveal mt-7 flex flex-wrap items-center justify-center gap-3"
+                style={{ animationDelay: "230ms" }}
+              >
+                <Link
+                  href="/shop"
+                  className="group inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 hover:scale-103 active:scale-95 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+                >
+                  <span>Browse Products</span>
+                  <ArrowRight
+                    size={15}
+                    className="group-hover:translate-x-0.5 transition-transform"
+                    aria-hidden="true"
+                  />
+                </Link>
+                <Link
+                  href="/rfq"
+                  className="inline-flex items-center justify-center h-12 px-6 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-sm font-medium hover:bg-white hover:border-slate-300 hover:scale-103 active:scale-95 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+                >
+                  Request a Quote
+                </Link>
+              </div>
+            </div>
           </div>
         )}
       </main>
