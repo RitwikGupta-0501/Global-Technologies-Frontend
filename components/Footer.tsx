@@ -25,14 +25,14 @@ const Footer = () => {
     {
       title: "LEGAL & TRUST",
       links: [
-        { text: "Privacy Policy", path: "/about#privacy", icon: null },
-        { text: "Terms of Sale", path: "/about#terms", icon: null },
+        { text: "Privacy Policy", path: "/privacy", icon: null },
+        { text: "Terms of Sale", path: "/terms", icon: null },
         {
           text: "License & Refund Policy",
-          path: "/about#refund-policy",
+          path: "/refund-policy",
           icon: null,
         },
-        { text: "GST & Compliance", path: "/about#compliance", icon: null },
+        { text: "GST & Compliance", path: "/compliance", icon: null },
       ],
     },
     {
