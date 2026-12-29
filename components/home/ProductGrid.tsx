@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import {
   Check,
   ChevronDown,
@@ -19,6 +19,13 @@ interface ProductGridProps {
   hideCategoryFilter?: boolean;
 }
 
+const SORT_OPTIONS = [
+  { value: "featured", label: "Featured / Recommended" },
+  { value: "price_asc", label: "Price: Low to High" },
+  { value: "price_desc", label: "Price: High to Low" },
+  { value: "name_asc", label: "Name: A to Z" },
+] as const;
+
 export default function ProductGrid({ products, initialCategory = "All Products", hideCategoryFilter = false }: ProductGridProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [selectedBrand, setSelectedBrand] = useState<string>("All Brands");
@@ -26,6 +33,159 @@ export default function ProductGrid({ products, initialCategory = "All Products"
   const [selectedType, setSelectedType] = useState<string>("All Types");
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
   const [sortBy, setSortBy] = useState<string>("featured");
+  const [prevSortLabel, setPrevSortLabel] = useState<string | null>(null);
+  const [sortSwapKey, setSortSwapKey] = useState(0);
+  const [isSortOpen, setIsSortOpen] = useState(false);
+  const [isSortMounted, setIsSortMounted] = useState(false);
+  const [sortVisible, setSortVisible] = useState(false);
+  const [highlightedIndex, setHighlightedIndex] = useState<number>(-1);
+  const [gliderMetrics, setGliderMetrics] = useState<{ y: number; h: number }>({
+    y: 0,
+    h: 36,
+  });
+  const [checkPopKey, setCheckPopKey] = useState(0);
+
+  const sortRef = useRef<HTMLDivElement | null>(null);
+  const rowRefs = useRef<Array<HTMLLIElement | null>>([]);
+  const closeTimerRef = useRef<number | null>(null);
+  const holdTimerRef = useRef<number | null>(null);
+  const swapTimerRef = useRef<number | null>(null);
+  const openRafRef = useRef<number | null>(null);
+
+  const currentSortLabel =
+    SORT_OPTIONS.find((opt) => opt.value === sortBy)?.label ||
+    "Featured / Recommended";
+
+  const updateHighlight = (idx: number) => {
+    setHighlightedIndex(idx);
+    const el = rowRefs.current[idx];
+    if (el) {
+      setGliderMetrics({ y: el.offsetTop, h: el.offsetHeight });
+    }
+  };
+
+  const openSortMenu = () => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    if (holdTimerRef.current !== null) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+    const currentIdx = Math.max(
+      0,
+      SORT_OPTIONS.findIndex((o) => o.value === sortBy)
+    );
+    setHighlightedIndex(currentIdx);
+    setIsSortOpen(true);
+    setIsSortMounted(true);
+    openRafRef.current = window.requestAnimationFrame(() => {
+      const el = rowRefs.current[currentIdx];
+      if (el) {
+        setGliderMetrics({ y: el.offsetTop, h: el.offsetHeight });
+      }
+      setSortVisible(true);
+    });
+  };
+
+  const closeSortMenu = () => {
+    if (holdTimerRef.current !== null) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+    if (openRafRef.current !== null) {
+      window.cancelAnimationFrame(openRafRef.current);
+      openRafRef.current = null;
+    }
+    setIsSortOpen(false);
+    setSortVisible(false);
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+    }
+    closeTimerRef.current = window.setTimeout(() => {
+      setIsSortMounted(false);
+      setHighlightedIndex(-1);
+      closeTimerRef.current = null;
+    }, 210);
+  };
+
+  const selectSortOption = (idx: number) => {
+    const opt = SORT_OPTIONS[idx];
+    if (!opt) return;
+    const changed = opt.value !== sortBy;
+    updateHighlight(idx);
+    if (changed) {
+      setPrevSortLabel(currentSortLabel);
+      setSortBy(opt.value);
+      setSortSwapKey((k) => k + 1);
+      setCheckPopKey((k) => k + 1);
+      if (swapTimerRef.current !== null) {
+        window.clearTimeout(swapTimerRef.current);
+      }
+      swapTimerRef.current = window.setTimeout(() => {
+        setPrevSortLabel(null);
+        swapTimerRef.current = null;
+      }, 390);
+    }
+    if (holdTimerRef.current !== null) {
+      window.clearTimeout(holdTimerRef.current);
+    }
+    // Brief hold so checkmark pop is visible before unfolding closed
+    holdTimerRef.current = window.setTimeout(() => {
+      closeSortMenu();
+      holdTimerRef.current = null;
+    }, 150);
+  };
+
+  const toggleSortMenu = () => {
+    if (isSortOpen) {
+      closeSortMenu();
+    } else {
+      openSortMenu();
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current);
+      if (holdTimerRef.current !== null) window.clearTimeout(holdTimerRef.current);
+      if (swapTimerRef.current !== null) window.clearTimeout(swapTimerRef.current);
+      if (openRafRef.current !== null) window.cancelAnimationFrame(openRafRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isSortOpen) return;
+    const handleOutside = (event: MouseEvent) => {
+      if (sortRef.current && !sortRef.current.contains(event.target as Node)) {
+        closeSortMenu();
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeSortMenu();
+      } else if (event.key === "ArrowDown") {
+        event.preventDefault();
+        const nextIdx = (highlightedIndex + 1) % SORT_OPTIONS.length;
+        updateHighlight(nextIdx);
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        const nextIdx =
+          highlightedIndex <= 0 ? SORT_OPTIONS.length - 1 : highlightedIndex - 1;
+        updateHighlight(nextIdx);
+      } else if (event.key === "Enter" && highlightedIndex >= 0) {
+        event.preventDefault();
+        selectSortOption(highlightedIndex);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  });
 
   const { maxAvailablePrice, categories, brands, types } = useMemo(() => {
     let max = 0;
@@ -203,22 +363,126 @@ export default function ProductGrid({ products, initialCategory = "All Products"
         </div>
 
         <div className="w-full sm:w-auto flex items-center gap-3 ml-auto">
-          <label htmlFor="sort-products" className="text-xs font-bold text-slate-600 hidden sm:block">
+          <span
+            id="sort-products-label"
+            className="text-xs font-semibold text-slate-500 whitespace-nowrap hidden sm:block"
+          >
             Sort by:
-          </label>
-          <div className="relative w-full sm:w-48">
-            <select
-              id="sort-products"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              className="w-full appearance-none bg-white border border-slate-200 text-slate-800 text-xs font-semibold rounded-2xl px-4 py-3 pr-10 focus:outline-none focus:ring-2 focus:ring-green-500/20 focus:border-green-600 transition-all cursor-pointer shadow-sm"
+          </span>
+          <div ref={sortRef} className="relative w-full sm:w-auto sm:min-w-[232px]">
+            <button
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded={isSortOpen}
+              aria-labelledby="sort-products-label sort-products-button"
+              id="sort-products-button"
+              onClick={toggleSortMenu}
+              className="w-full h-10 flex items-center justify-between gap-3 bg-white border border-slate-200 hover:border-slate-300 text-slate-800 text-xs sm:text-sm font-medium rounded-xl px-4 focus:outline-none focus:ring-2 focus:ring-green-500/20 focus:border-green-600 transition-all cursor-pointer shadow-xs whitespace-nowrap"
             >
-              <option value="featured">Featured / Recommended</option>
-              <option value="price_asc">Price: Low to High</option>
-              <option value="price_desc">Price: High to Low</option>
-              <option value="name_asc">Name: A to Z</option>
-            </select>
-            <ChevronsUpDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" aria-hidden="true" />
+              <span className="relative flex-1 h-5 overflow-hidden text-left">
+                {prevSortLabel && (
+                  <span
+                    key={`out-${sortSwapKey}`}
+                    aria-hidden="true"
+                    className="animate-combobox-value-out absolute inset-0 flex items-center whitespace-nowrap"
+                  >
+                    {prevSortLabel}
+                  </span>
+                )}
+                <span
+                  key={`in-${sortSwapKey}`}
+                  className={`absolute inset-0 flex items-center whitespace-nowrap ${
+                    sortSwapKey > 0 ? "animate-combobox-value-in" : ""
+                  }`}
+                >
+                  {currentSortLabel}
+                </span>
+              </span>
+              <ChevronsUpDown
+                size={15}
+                className="text-slate-400 shrink-0"
+                aria-hidden="true"
+              />
+            </button>
+
+            {isSortMounted && (
+              <div
+                style={{
+                  transformOrigin: "top center",
+                  transform: sortVisible
+                    ? "translateY(0px) scaleY(1)"
+                    : "translateY(-6px) scaleY(0.88)",
+                  opacity: sortVisible ? 1 : 0,
+                  transition: sortVisible
+                    ? "transform 160ms cubic-bezier(0.215, 0.61, 0.355, 1), opacity 110ms cubic-bezier(0.215, 0.61, 0.355, 1)"
+                    : "transform 200ms cubic-bezier(0.215, 0.61, 0.355, 1), opacity 180ms cubic-bezier(0.215, 0.61, 0.355, 1)",
+                }}
+                className="absolute right-0 mt-1.5 w-full min-w-[232px] rounded-xl bg-white/95 backdrop-blur-xl ring-1 ring-slate-900/10 p-1.5 shadow-xl z-30 will-change-[transform,opacity] motion-reduce:transition-none"
+              >
+                <ul
+                  role="listbox"
+                  aria-labelledby="sort-products-label"
+                  className="relative isolate"
+                >
+                  {/* Shared measured gliding hover/active highlight layer */}
+                  {highlightedIndex >= 0 && (
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        height: `${gliderMetrics.h}px`,
+                        transform: `translateY(${gliderMetrics.y}px)`,
+                        transition:
+                          "transform 190ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease",
+                      }}
+                      className="pointer-events-none absolute top-0 left-0 right-0 -z-10 rounded-lg bg-slate-100 motion-reduce:transition-none"
+                    />
+                  )}
+
+                  {SORT_OPTIONS.map((opt, idx) => {
+                    const selected = sortBy === opt.value;
+                    return (
+                      <li
+                        key={opt.value}
+                        ref={(node) => {
+                          rowRefs.current[idx] = node;
+                        }}
+                        role="option"
+                        aria-selected={selected}
+                        style={
+                          {
+                            "--item-x": `${2 + idx * 4}px`,
+                            animationDelay: `${30 + idx * 55}ms`,
+                          } as React.CSSProperties
+                        }
+                        className="animate-combobox-item-in"
+                      >
+                        <button
+                          type="button"
+                          onMouseEnter={() => updateHighlight(idx)}
+                          onFocus={() => updateHighlight(idx)}
+                          onClick={() => selectSortOption(idx)}
+                          className={`w-full h-9 flex items-center justify-between gap-3 px-3 rounded-lg text-left text-xs sm:text-sm bg-transparent transition-colors cursor-pointer whitespace-nowrap ${
+                            selected
+                              ? "text-green-700 font-medium"
+                              : "text-slate-700"
+                          }`}
+                        >
+                          <span>{opt.label}</span>
+                          {selected && (
+                            <Check
+                              key={`check-${checkPopKey}`}
+                              size={14}
+                              className="animate-combobox-check-pop text-green-600 shrink-0"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
       </div>

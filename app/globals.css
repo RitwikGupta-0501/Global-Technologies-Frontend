@@ -96,12 +96,84 @@
   }
 }
 
+@keyframes comboboxItemIn {
+  0% {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translate(var(--item-x, 4px), -6px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes comboboxCheckPop {
+  0% {
+    opacity: 0;
+    filter: blur(2px);
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1);
+  }
+}
+
+@keyframes comboboxValueIn {
+  0% {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+@keyframes comboboxValueOut {
+  0% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(-6px);
+  }
+}
+
+.animate-combobox-item-in {
+  animation: comboboxItemIn 240ms cubic-bezier(0.215, 0.61, 0.355, 1) both;
+}
+
+.animate-combobox-check-pop {
+  animation: comboboxCheckPop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-combobox-value-in {
+  animation: comboboxValueIn 380ms cubic-bezier(0.215, 0.61, 0.355, 1) both;
+}
+
+.animate-combobox-value-out {
+  animation: comboboxValueOut 360ms cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+}
+
 .animate-blur-reveal {
   animation: blurReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-blur-reveal {
+  .animate-blur-reveal,
+  .animate-combobox-item-in,
+  .animate-combobox-check-pop,
+  .animate-combobox-value-in,
+  .animate-combobox-value-out {
     animation: none !important;
     opacity: 1 !important;
     filter: none !important;
