@@ -18,8 +18,9 @@ const Footer = () => {
       links: [
         { text: "Home", path: "/", icon: null },
         { text: "About Global-Tech", path: "/about", icon: null },
+        { text: "Request a Quote", path: "/rfq", icon: null },
+        { text: "Contact Us", path: "/contact", icon: null },
         { text: "My Orders", path: "/orders", icon: null },
-        { text: "Procurement Cart", path: "/cart", icon: null },
       ],
     },
     {
