@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Zap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const HERO_OEMS = [
   { name: "TechSmith", src: "/logos/suppliers/techsmith.svg" },
@@ -21,9 +21,6 @@ export default function SoftwareHero() {
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           {/* Left Column: Content */}
           <div className="flex-1 flex flex-col items-start gap-6">
-            <span className="px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest rounded-full bg-green-100 text-green-700 border border-green-200">
-              Digital Storefront
-            </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-slate-800 tracking-tight leading-tight">
               Enterprise Software &amp; Licensing
             </h1>
@@ -50,10 +47,6 @@ export default function SoftwareHero() {
                   aria-hidden="true"
                 />
               </Link>
-              <div className="flex items-center gap-2 text-sm font-medium text-slate-600">
-                <Zap size={18} className="text-green-600" aria-hidden="true" />
-                Instant Key Delivery
-              </div>
             </div>
           </div>
 
