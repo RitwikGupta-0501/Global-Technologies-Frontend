@@ -57,7 +57,12 @@ export default function ProductGrid({ products, initialCategory = "All Products"
   const filteredProducts = useMemo(() => {
     const filtered = products.filter((p) => {
       const pPrice = Number(p.price) || 0;
-      if (selectedCategory !== "All Products" && p.category !== selectedCategory) return false;
+      if (
+        selectedCategory !== "All Products" &&
+        p.category?.toLowerCase() !== selectedCategory.toLowerCase()
+      ) {
+        return false;
+      }
       if (selectedBrand !== "All Brands" && p.features?.[0] !== selectedBrand) return false;
       if (selectedType !== "All Types" && p.type !== selectedType) return false;
       if (p.price_type !== "quote" && pPrice > currentMaxPrice) return false;
@@ -75,7 +80,7 @@ export default function ProductGrid({ products, initialCategory = "All Products"
   }, [products, selectedCategory, selectedBrand, selectedType, currentMaxPrice, sortBy]);
 
   const activeFilterCount =
-    (selectedCategory !== "All Products" ? 1 : 0) +
+    (!hideCategoryFilter && selectedCategory !== "All Products" ? 1 : 0) +
     (selectedBrand !== "All Brands" ? 1 : 0) +
     (selectedType !== "All Types" ? 1 : 0) +
     (userPrice !== null && userPrice < maxAvailablePrice ? 1 : 0);

@@ -31,7 +31,7 @@ export default async function SoftwarePage() {
   const products = await getProducts();
 
   const softwareProducts = products.filter(
-    (p) => p.category === "Software" || !p.category
+    (p) => p.category?.toLowerCase() === "software" || !p.category
   );
   const bestSellers = softwareProducts.slice(0, 4);
 
