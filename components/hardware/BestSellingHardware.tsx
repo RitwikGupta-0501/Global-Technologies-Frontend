@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ArrowRight } from "lucide-react";
 import ProductCard from "../ProductCard";
 import { ProductSchema } from "@/api/models/ProductSchema";
 
@@ -15,19 +16,19 @@ export default function BestSellingHardware({ products }: BestSellingHardwarePro
     <section className="w-full">
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-slate-800 tracking-tight">
             Best-Selling Hardware
           </h2>
-          <p className="text-sm text-on-surface-variant mt-1">
+          <p className="text-sm text-slate-600 mt-1">
             Top-rated vehicle recording systems and fleet telematics units.
           </p>
         </div>
         <a
           href="#all-hardware"
-          className="text-sm font-bold text-primary flex items-center gap-1 hover:text-primary-container transition-colors"
+          className="text-sm font-medium text-green-600 flex items-center gap-1 hover:text-green-700 transition-colors"
         >
           View all Hardware
-          <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+          <ArrowRight size={16} aria-hidden="true" />
         </a>
       </div>
 
